@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0","policy_id":"UAPPSEC-13-LAB-03",
+  "required_workflow_permissions":{"contents":"read"},
+  "allowed_permissions":["actions","attestations","checks","contents","deployments","discussions","id-token","issues","packages","pages","pull-requests","repository-projects","security-events","statuses"],
+  "write_allowlist":{
+    "publish-package":{"contents":"read","packages":"write"},
+    "attest-release":{"contents":"read","attestations":"write","id-token":"write"},
+    "sign-release":{"contents":"read","id-token":"write"},
+    "deploy-production":{"contents":"read","id-token":"write"}
+  },
+  "trusted_ref":"refs/heads/main","trusted_event":"push"
+}
