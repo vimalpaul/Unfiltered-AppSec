@@ -1,0 +1,62 @@
+name: Synthetic least-privilege pipeline
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-policy:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+  read-only-probe:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - run: python3 probe_readonly_token.py --repo northstar/least-privilege-lab
+  publish-package:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [validate-policy]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - run: echo "Synthetic package publication placeholder."
+  attest-release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [publish-package]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
+    steps:
+      - run: echo "Synthetic attestation placeholder."
+  sign-release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [attest-release]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - run: echo "Synthetic signing placeholder."
+  deploy-production:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [sign-release]
+    runs-on: ubuntu-24.04
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - run: echo "Synthetic deployment placeholder."
